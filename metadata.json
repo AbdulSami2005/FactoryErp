@@ -1,0 +1,6 @@
+{
+  "name": "SmartFactory Dashboard",
+  "description": "Industrial ERP dashboard for factory unit monitoring, showing production stats, machine status, and live alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

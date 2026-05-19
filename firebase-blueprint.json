@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile and metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "operator", "supervisor"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email"]
+    },
+    "SecurityLog": {
+      "title": "Security Log",
+      "description": "System security events and access logs",
+      "type": "object",
+      "properties": {
+        "event": { "type": "string" },
+        "type": { "type": "string", "enum": ["success", "warning", "danger"] },
+        "target": { "type": "string" },
+        "ip": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["event", "type", "timestamp"]
+    },
+    "Invite": {
+      "title": "Node Invite",
+      "description": "Pending user invitations",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "invitedBy": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection"
+    },
+    "/security_logs/{logId}": {
+      "schema": "SecurityLog",
+      "description": "Audit trail for security events"
+    },
+    "/invites/{email}": {
+      "schema": "Invite",
+      "description": "Pending user registration invites"
+    }
+  }
+}
